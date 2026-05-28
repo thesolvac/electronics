@@ -1,0 +1,29 @@
+# Robot physical + control parameters. Validated by rpi/autoproject/config.py.
+# Values marked TODO_CALIBRATE are book defaults; measure on real hardware.
+robot:
+  wheel_radius_m: 0.033       # TODO_CALIBRATE
+  wheelbase_m: 0.160          # TODO_CALIBRATE  (track width between wheel centres)
+  steps_per_rev: 200          # NEMA17 full steps/rev
+  microstep: 16               # TMC2209 16x  -> 3200 microsteps/rev
+  max_speed_mps: 0.30         # TODO_CALIBRATE
+  max_omega_radps: 2.0        # TODO_CALIBRATE
+
+control:
+  lookahead_m: 0.25           # pure-pursuit lookahead distance  TODO_CALIBRATE
+  cruise_speed_mps: 0.15      # nominal forward speed for path following
+  goal_tol_m: 0.05            # 5 cm  (book)
+  goal_tol_rad: 0.0873        # 5 deg (book)
+  turn_kp: 1.5                # P-gain for final in-place heading alignment
+  loop_hz: 10.0               # main control loop rate
+  slip_relocalize_timeout_s: 3.0
+
+sensing:
+  obstacle_stop_m: 0.30       # add obstacle + replan when EVT OBSTACLE <= this
+
+localization:
+  counts_per_rev: 4096        # AS5600 is 12-bit
+  use_ekf: true               # EKF (filterpy) on; false = wheel odometry only
+  ekf:
+    q_diag: [0.0010, 0.0010, 0.0020]   # process noise [x, y, theta]
+    r_diag: [0.0500, 0.0300]           # measurement noise [range, bearing]
+    p0_diag: [0.1000, 0.1000, 0.1000]  # initial covariance [x, y, theta]

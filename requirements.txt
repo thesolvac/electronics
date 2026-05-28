@@ -1,0 +1,10 @@
+# Raspberry Pi (Python >= 3.11). Pins match the libraries cited in the book.
+numpy==1.26.4
+scipy==1.13.1
+filterpy==1.4.5          # ExtendedKalmanFilter (EKF pose fusion)
+opencv-python==4.10.0.84 # camera capture + colour conversion
+pupil-apriltags==1.0.4.post11  # tag36h11 detection + pose
+pyserial==3.5            # UART to ESP32 (real mode)
+pyyaml==6.0.2            # config (always yaml.safe_load)
+pydantic==2.9.2          # config schema validation
+pytest==8.3.3            # unit tests

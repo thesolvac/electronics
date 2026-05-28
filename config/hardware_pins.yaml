@@ -1,0 +1,23 @@
+# SINGLE SOURCE OF TRUTH for wiring.
+# Transcribed verbatim from the connection table (book p.48), which is
+# authoritative over the schematic on p.45 (they differ).
+# The ESP32 firmware mirrors these values in firmware/src/pins.h.
+esp32:
+  motors:
+    shared_enable: 25     # EN, active-low, both TMC2209
+    ms1: 32               # microstep select (both drivers)
+    ms2: 33
+    left:  { step: 26, dir: 27 }
+    right: { step: 14, dir: 12 }
+  i2c:                    # encoders via TCA9548A mux
+    sda: 21
+    scl: 22
+    mux_addr: 0x70        # TCA9548A
+    as5600_addr: 0x36     # fixed; left = channel 0, right = channel 1
+  ultrasonic:
+    front: { trig: 5,  echo: 34 }   # echo = input-only, via voltage divider 5V->3.3V
+    rear:  { trig: 4,  echo: 35 }   # echo = input-only, via voltage divider
+  uart:
+    rx2: 16               # <- Pi GPIO14 (TXD)
+    tx2: 17               # -> Pi GPIO15 (RXD)
+    baud: 115200          # 8N1

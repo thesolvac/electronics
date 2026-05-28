@@ -1,0 +1,16 @@
+# Occupancy grid definition (world coordinates, metres).
+# Loaded by rpi/autoproject/algorithms/occupancy_grid.py via config.py.
+map:
+  resolution: 0.05            # m / cell
+  bounds: { x_min: 0.0, y_min: 0.0, x_max: 5.0, y_max: 5.0 }
+  inflation_radius_m: 0.15    # robot-radius margin grown around obstacles  TODO_CALIBRATE
+  obstacles:
+    - { type: rect,  x_min: 1.0, y_min: 1.0, x_max: 1.5, y_max: 3.0 }
+    - { type: rect,  x_min: 2.5, y_min: 3.0, x_max: 4.0, y_max: 3.4 }
+    - { type: point, x: 3.0, y: 1.5 }
+  # Known AprilTag landmark poses (world frame). Used by the EKF update step
+  # and by the sim detector to synthesise observations.
+  apriltags:
+    - { id: 0, x: 4.50, y: 0.50, theta: 3.14159 }
+    - { id: 1, x: 0.50, y: 4.50, theta: 0.00000 }
+    - { id: 2, x: 4.50, y: 4.50, theta: -1.5708 }

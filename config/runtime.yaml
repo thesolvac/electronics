@@ -1,0 +1,16 @@
+# Runtime wiring of the dependency-injection seam (factory.py reads `mode`).
+mode: sim                     # "sim" (no hardware) or "real" (UART + camera)
+
+start: { x: 0.50, y: 0.50, theta: 0.0 }   # initial robot pose (world frame)
+goal:  { x: 4.50, y: 4.50, theta: 0.0 }   # default goal (override with --goal X Y)
+
+camera:                       # used in real mode (and by sim for FOV gating)
+  intrinsics: { fx: 600.0, fy: 600.0, cx: 320.0, cy: 240.0 }   # TODO_CALIBRATE
+  tag_size_m: 0.10            # printed tag side length  TODO_CALIBRATE
+  device_index: 0            # cv2.VideoCapture index
+  fov_deg: 70.0              # horizontal field of view (sim visibility gate)
+  max_range_m: 4.0           # max tag detection range (sim)
+
+serial:                       # used in real mode (Pi <-> ESP32)
+  port: "/dev/ttyAMA0"       # TODO set per board (e.g. COM3 on Windows)
+  baud: 115200
