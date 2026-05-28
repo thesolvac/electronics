@@ -7,4 +7,8 @@ pupil-apriltags==1.0.4.post11  # tag36h11 detection + pose
 pyserial==3.5            # UART to ESP32 (real mode)
 pyyaml==6.0.2            # config (always yaml.safe_load)
 pydantic==2.9.2          # config schema validation
+flask==3.0.3             # browser sim server (autoproject/simulate.py)
+flask-socketio==5.4.1    # live WebSocket push
+simple-websocket==1.0.0  # WebSocket transport for the threading dev server
+matplotlib==3.9.2        # past-run plots (planned vs actual track)
 pytest==8.3.3            # unit tests

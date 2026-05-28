@@ -11,6 +11,10 @@ firmware/.pio/
 firmware/.pioenvs/
 firmware/.piolibdeps/
 
+# Sim run artifacts (keep the folder, ignore the contents)
+runs/*
+!runs/.gitkeep
+
 # OS / editor
 .DS_Store
 .vscode/
